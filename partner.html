@@ -30,7 +30,15 @@
 
 <section class="sec"><h2>What we bring</h2><div class="grid"><div class="box"><h3>Event coverage</h3><p>Highlight reels and interviews from your games and tournaments.</p></div><div class="box"><h3>Design support</h3><p>Posters, graphics and help engaging your audience.</p></div><div class="box"><h3>Social media promotion</h3><p>We share your event on ATHLITE’s social media.</p></div></div></section>
 
-<section class="sec split"><h2>Tell us your plans</h2><div><div class="row" style="margin:0"><input id="name" placeholder="Your name" aria-label="Your name"><input id="from" type="email" placeholder="Your email" aria-label="Your email"></div><div class="row"><input id="text" placeholder="School or organisation, and your event" aria-label="School or organisation, and your event"><button class="btn" id="send">Send message</button></div><div id="sent" class="answer" role="status"></div></div></section>
+<section class="sec split"><h2>Tell us your plans</h2><div><form class="form" data-form="partner" novalidate>
+<label>Your name<input name="name" autocomplete="name" maxlength="100" required></label>
+<label>Your email<input name="email" type="email" autocomplete="email" maxlength="200" required></label>
+<label>Tell us about your school, organisation or event<textarea name="message" rows="5" maxlength="3000" placeholder="What are you planning, where and when?" required></textarea></label>
+<input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="btn">Send enquiry</button>
+<p class="form-note">We use your details only to reply to you. <a href="privacy.html">Privacy</a></p>
+<p class="form-status" role="status"></p>
+</form></div></section>
 
 </main>
 <footer class="foot">
@@ -45,7 +53,7 @@
 <div><h2>Work with us</h2><a href="partner.html">Partner with us</a><a href="contact.html">Contact</a></div>
 <div><h2>Follow</h2><a href="https://www.instagram.com/athliteng" target="_blank" rel="noopener">Instagram</a><a href="https://x.com/athliteng" target="_blank" rel="noopener">X</a><a href="https://www.youtube.com/@athliteng" target="_blank" rel="noopener">YouTube</a></div>
 </nav>
-<div class="foot-end"><span>© Athlite, Lagos, Nigeria</span><span>Confirm opening times and fees with the venue before you go.</span></div>
+<div class="foot-end"><span>© Athlite, Lagos, Nigeria &nbsp; <a href="privacy.html">Privacy</a></span><span>Confirm opening times and fees with the venue before you go.</span></div>
 <div class="foot-mark"><div class="wordmark" aria-hidden="true">athlite</div></div>
 </div>
 </footer>

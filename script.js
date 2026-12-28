@@ -36,9 +36,26 @@ navigator.geolocation.getCurrentPosition(p=>{me=[p.coords.latitude,p.coords.long
 list();
 }
 
-// Forms: not connected to a service yet
-if($('sub'))$('sub').onclick=()=>{const e=$('email');$('msg').textContent=e.value&&e.checkValidity()?'Sign-up isn’t connected yet, so your email was not saved.':'Enter a valid email address.'};
-if($('send'))$('send').onclick=()=>{const ok=$('name').value&&$('text').value&&$('from').value&&$('from').checkValidity();$('sent').textContent=ok?'The form isn’t connected yet, so your message was not sent.':'Add your name, a valid email and a message.'};
+// Forms: each response is saved in the Athlite Google Sheet.
+// Paste the web app link from Google Apps Script between the quotes.
+const FORM_URL='';
+document.querySelectorAll('form[data-form]').forEach(form=>{
+const btn=form.querySelector('button'),out=form.querySelector('.form-status'),label=btn.textContent,kind=form.dataset.form;
+form.onsubmit=async e=>{
+e.preventDefault();
+const bad=[...form.elements].find(x=>x.willValidate&&(!x.checkValidity()||(x.required&&!x.value.trim())));
+if(bad){out.textContent=bad.type==='email'?'Enter a valid email address.':'Fill in every box so we can reply.';bad.focus();return}
+if(!FORM_URL){out.textContent='This form isn’t connected yet, so nothing was sent.';return}
+btn.disabled=true;btn.textContent='Sending…';out.textContent='';
+try{
+const res=await fetch(FORM_URL,{method:'POST',body:new URLSearchParams({...Object.fromEntries(new FormData(form)),form:kind})});
+if(!(await res.json()).ok)throw 0;
+form.reset();
+out.textContent=kind==='newsletter'?'You’re on the list. Thank you.':'Your message has been sent. We’ll reply by email.';
+}catch{out.textContent='That didn’t go through. Try again, or message @athliteng on Instagram.'}
+btn.disabled=false;btn.textContent=label;
+};
+});
 
 // Phone menu
 {

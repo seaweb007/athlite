@@ -16,4 +16,5 @@ Aim for landscape photos, about 1600px wide and under 500KB. Only use photos you
 - `styles.css`: colours, fonts and layout for every page.
 - `script.js`: court search, filters, nearest first, and the forms.
 - The menu and footer are repeated in each .html file, so change them in all files (find and replace).
+- Forms save to a Google Sheet. The link that connects them is `FORM_URL` in `script.js`.
 - To add a court: copy a court page, edit it, add a line to the list in `script.js`, and update the counts on `index.html` and the area buttons on `courts.html`.
