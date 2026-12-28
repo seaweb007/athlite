@@ -39,3 +39,12 @@ list();
 // Forms: not connected to a service yet
 if($('sub'))$('sub').onclick=()=>{const e=$('email');$('msg').textContent=e.value&&e.checkValidity()?'Sign-up isn’t connected yet, so your email was not saved.':'Enter a valid email address.'};
 if($('send'))$('send').onclick=()=>{const ok=$('name').value&&$('text').value&&$('from').value&&$('from').checkValidity();$('sent').textContent=ok?'The form isn’t connected yet, so your message was not sent.':'Add your name, a valid email and a message.'};
+
+// Phone menu
+{
+const btn=$('menu-btn'),menu=$('menu');
+const set=open=>{menu.classList.toggle('open',open);document.documentElement.classList.toggle('menu-open',open);btn.setAttribute('aria-expanded',open);btn.textContent=open?'Close':'Menu'};
+btn.onclick=()=>set(!menu.classList.contains('open'));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){set(false);btn.focus()}});
+matchMedia('(min-width:861px)').addEventListener('change',()=>set(false));
+}
