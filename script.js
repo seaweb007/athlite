@@ -7,7 +7,6 @@ const courts=[
 ['ymca','YMCA Basketball Court','Ikoyi','77 Awolowo Road',6.4427,3.4195],
 ['abalti','Abalti Barracks Sports Stadium','Surulere','Abalti Barracks',6.5136,3.3654],
 ['1004-estate','1004 Estate Basketball Court','Victoria Island','1004 Federal Housing Complex',6.4401,3.4338],
-['1004-a-block','Basketball Court, A Block, 1004','Victoria Island','8 Adetokunbo Ademola Street',6.4392,3.4308],
 ['irep','Ikoyi Recreational Park (iRep)','Dolphin Estate, Ikoyi','Ijeh Village Road',6.4545,3.4093,'+234 812 878 5867'],
 ['sinari-daranijo','Sinari Daranijo Sports Complex','Victoria Island','Victoria Island'],
 ['leisure-park','Leisure Sports Park','Lekki / Ikate','39 Kusenla Road, Ikate',6.4462,3.4910,'+234 814 000 0208']
