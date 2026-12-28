@@ -9,7 +9,8 @@ const courts=[
 ['1004-estate','1004 Estate Basketball Court','Victoria Island','1004 Federal Housing Complex',6.4401,3.4338],
 ['irep','Ikoyi Recreational Park (iRep)','Dolphin Estate, Ikoyi','Ijeh Village Road',6.4545,3.4093,'+234 812 878 5867'],
 ['sinari-daranijo','Sinari Daranijo Sports Complex','Victoria Island','Victoria Island'],
-['leisure-park','Leisure Sports Park','Lekki / Ikate','39 Kusenla Road, Ikate',6.4462,3.4910,'+234 814 000 0208']
+['leisure-park','Leisure Sports Park','Lekki / Ikate','39 Kusenla Road, Ikate',6.4462,3.4910,'+234 814 000 0208'],
+['abesan','Abesan Mini Stadium','Ipaja','Jakande Low-Cost Housing Estate, Iyana Ipaja']
 ].map(([id,name,area,address,lat,lng,phone])=>({id,name,area,address,lat,lng,phone,zone:area.split(',').pop().split('/')[0].trim()}));
 const $=id=>document.getElementById(id);
 

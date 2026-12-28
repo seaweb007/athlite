@@ -7,7 +7,7 @@ Create a folder called `photos` next to `index.html`. Use these exact names, all
 
 - General: hero.jpg, players.jpg, event.jpg, owners.jpg, partner.jpg
 - Athlete stories: story-1.jpg, story-2.jpg, story-3.jpg
-- Courts: american-cola.jpg, rowe-park.jpg, campos.jpg, unilag.jpg, ymca.jpg, abalti.jpg, 1004-estate.jpg, irep.jpg, sinari-daranijo.jpg, leisure-park.jpg
+- Courts: american-cola.jpg, rowe-park.jpg, campos.jpg, unilag.jpg, ymca.jpg, abalti.jpg, 1004-estate.jpg, irep.jpg, sinari-daranijo.jpg, leisure-park.jpg, abesan.jpg
 
 Aim for landscape photos, about 1600px wide and under 500KB. Only use photos you took or have permission to use.
 
