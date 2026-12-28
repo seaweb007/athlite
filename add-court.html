@@ -26,7 +26,20 @@
 </div>
 </header>
 <main class="wrap">
-<section class="split"><h1>Add a court</h1><p>Send us the court name, area, map pin and a few photos. Online submissions are coming soon.</p></section>
+<section class="split"><h1>Add a court</h1><div><p>Know a court that’s missing? Tell us about it and we’ll check it.</p><form class="form" data-form="court" novalidate>
+<label>Court name<input name="court" maxlength="150" required></label>
+<label>Area<input name="area" maxlength="100" placeholder="For example, Gbagada" required></label>
+<label class="wide">Google Maps link<input name="map_link" maxlength="600" inputmode="url" required><small>In Google Maps, open the court, tap Share and copy the link.</small></label>
+<label>Number of hoops<select name="hoops" required><option value="">Choose one</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5 or more</option><option>Not sure</option></select></label>
+<label>Does it have lights?<select name="lights" required><option value="">Choose one</option><option>Yes</option><option>No</option><option>Not sure</option></select></label>
+<label>Free or paid?<select name="cost" required><option value="">Choose one</option><option>Free</option><option>Paid</option><option>Not sure</option></select></label>
+<label>Your name<input name="name" autocomplete="name" maxlength="100" required></label>
+<label>WhatsApp number<input name="whatsapp" type="tel" autocomplete="tel" maxlength="30" value="+234 " required><small>Outside Nigeria? Replace +234 with your country code.</small></label>
+<input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="btn">Send court</button>
+<p class="form-note">We check every court before adding it, and only use your details to ask about it. <a href="privacy.html">Privacy</a></p>
+<p class="form-status" role="status"></p>
+</form></div></section>
 
 </main>
 <footer class="foot">

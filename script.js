@@ -39,19 +39,37 @@ list();
 // Forms: each response is saved in the Athlite Google Sheet.
 // Paste the web app link from Google Apps Script between the quotes.
 const FORM_URL='';
+// "+234 0803 123 4567" becomes "+2348031234567"
+const phone=v=>{let n=v.replace(/[^\d+]/g,'');n=n.slice(Math.max(n.lastIndexOf('+'),0)).replace(/^00/,'+');return n.replace(/^\+2340/,'+234')};
+const checks={
+email:v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)||'Enter a valid email address.',
+whatsapp:v=>(v.startsWith('+234')?/^\+234[789]\d{9}$/:/^\+[1-9]\d{7,14}$/).test(v)||'Enter your full WhatsApp number with the country code, like +234 803 123 4567.',
+map_link:v=>/^https:\/\/(maps\.app\.goo\.gl|goo\.gl\/maps|share\.google|maps\.google\.[a-z.]+|(www\.)?google\.[a-z.]+\/maps)([\/?]|$)/.test(v)||'Paste the court’s Google Maps link. It starts with https://'
+};
+const tidy={whatsapp:phone,map_link:v=>(v.match(/https?:\/\/\S+/)||[v])[0].replace(/^http:/,'https:')};
+const thanks={newsletter:'You’re on the list. Thank you.',court:'Thank you. We’ll check the court and may message you about it.'};
 document.querySelectorAll('form[data-form]').forEach(form=>{
 const btn=form.querySelector('button'),out=form.querySelector('.form-status'),label=btn.textContent,kind=form.dataset.form;
+form.oninput=e=>e.target.removeAttribute('aria-invalid');
 form.onsubmit=async e=>{
 e.preventDefault();
-const bad=[...form.elements].find(x=>x.willValidate&&(!x.checkValidity()||(x.required&&!x.value.trim())));
-if(bad){out.textContent=bad.type==='email'?'Enter a valid email address.':'Fill in every box so we can reply.';bad.focus();return}
+const stop=(el,msg)=>{out.textContent=msg;el.setAttribute('aria-invalid','true');el.focus()};
+for(const el of form.elements){
+if(!el.name||el.type==='checkbox')continue;
+el.value=el.value.trim();
+if(tidy[el.name]&&el.value)el.value=tidy[el.name](el.value);
+if(el.required&&!el.value)return stop(el,'Fill in this box: '+(el.labels[0]?.firstChild.textContent||'your email')+'.');
+const ok=el.value&&checks[el.name]?checks[el.name](el.value):true;
+if(ok!==true)return stop(el,ok);
+}
 if(!FORM_URL){out.textContent='This form isn’t connected yet, so nothing was sent.';return}
 btn.disabled=true;btn.textContent='Sending…';out.textContent='';
 try{
-const res=await fetch(FORM_URL,{method:'POST',body:new URLSearchParams({...Object.fromEntries(new FormData(form)),form:kind})});
+const body=new URLSearchParams(new FormData(form));body.set('form',kind);
+const res=await fetch(FORM_URL,{method:'POST',body});
 if(!(await res.json()).ok)throw 0;
 form.reset();
-out.textContent=kind==='newsletter'?'You’re on the list. Thank you.':'Your message has been sent. We’ll reply by email.';
+out.textContent=thanks[kind]||'Your message has been sent. We’ll reply by email or WhatsApp.';
 }catch{out.textContent='That didn’t go through. Try again, or message @athliteng on Instagram.'}
 btn.disabled=false;btn.textContent=label;
 };
