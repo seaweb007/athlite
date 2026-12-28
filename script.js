@@ -1,0 +1,42 @@
+// Court list used by courts.html (search, area filter, nearest first)
+const courts=[
+['american-cola','American Cola Basketball Court','Ilupeju','Ilupeju Industrial Avenue',6.5462,3.3583,'+234 810 040 3738'],
+['rowe-park','Rowe Park Sports Centre','Yaba','Herbert Macaulay Way, Yaba',6.4969,3.3810],
+['campos','Campos Basketball Court','Lagos Island','15 Igbosere Road',6.4513,3.3944,'+234 803 236 7802'],
+['unilag','UNILAG Basketball Court','Akoka, Yaba','University of Lagos, Akoka',6.5160,3.3883],
+['ymca','YMCA Basketball Court','Ikoyi','77 Awolowo Road',6.4427,3.4195],
+['abalti','Abalti Barracks Sports Stadium','Surulere','Abalti Barracks',6.5136,3.3654],
+['1004-estate','1004 Estate Basketball Court','Victoria Island','1004 Federal Housing Complex',6.4401,3.4338],
+['1004-a-block','Basketball Court, A Block, 1004','Victoria Island','8 Adetokunbo Ademola Street',6.4392,3.4308],
+['irep','Ikoyi Recreational Park (iRep)','Dolphin Estate, Ikoyi','Ijeh Village Road',6.4545,3.4093,'+234 812 878 5867'],
+['sinari-daranijo','Sinari Daranijo Sports Complex','Victoria Island','Victoria Island'],
+['leisure-park','Leisure Sports Park','Lekki / Ikate','39 Kusenla Road, Ikate',6.4462,3.4910,'+234 814 000 0208']
+].map(([id,name,area,address,lat,lng,phone])=>({id,name,area,address,lat,lng,phone,zone:area.split(',').pop().split('/')[0].trim()}));
+const $=id=>document.getElementById(id);
+
+if($('grid')){
+let me=null,query='',zone=new URLSearchParams(location.search).get('area')||'All';
+const bg=(f,y=120)=>`style="background-image:linear-gradient(transparent 40%,#081220b3),url('photos/${f}.jpg'),radial-gradient(circle at 50% ${y}%,transparent 46%,#ffffff55 46.3%,transparent 46.7%),linear-gradient(170deg,#2275bd,#9cc8ec)"`;
+const dist=(a,b)=>6371*Math.PI/180*Math.hypot((b[1]-a[1])*.994,b[0]-a[0]);
+const away=c=>me&&c.lat?', '+dist(me,[c.lat,c.lng]).toFixed(1)+' km away':'';
+const card=c=>`<a class="ph" href="${c.id}.html" ${bg(c.id)}><h3>${c.name}</h3><span>${c.area}${away(c)}</span></a>`;
+const list=()=>{
+const d=c=>me&&c.lat?dist(me,[c.lat,c.lng]):1e9;
+const rows=courts.filter(c=>(zone==='All'||c.zone===zone)&&(c.name+' '+c.area).toLowerCase().includes(query.toLowerCase())).sort((a,b)=>me?d(a)-d(b):0);
+$('grid').innerHTML=rows.map(card).join('')||'<p>No courts match. Clear the search or choose All.</p>';
+document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.textContent===zone));
+};
+$('q').oninput=e=>{query=e.target.value;list()};
+document.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{zone=b.textContent;list()});
+$('locate').onclick=()=>{
+const say=t=>$('note').textContent=t,fail=()=>say('We could not get your location. Choose an area instead.');
+say('Finding you…');
+if(!navigator.geolocation)return fail();
+navigator.geolocation.getCurrentPosition(p=>{me=[p.coords.latitude,p.coords.longitude];say('Nearest first, in straight-line distance.');list()},fail,{timeout:8000});
+};
+list();
+}
+
+// Forms: not connected to a service yet
+if($('sub'))$('sub').onclick=()=>{const e=$('email');$('msg').textContent=e.value&&e.checkValidity()?'Sign-up isn’t connected yet, so your email was not saved.':'Enter a valid email address.'};
+if($('send'))$('send').onclick=()=>{const ok=$('name').value&&$('text').value&&$('from').value&&$('from').checkValidity();$('sent').textContent=ok?'The form isn’t connected yet, so your message was not sent.':'Add your name, a valid email and a message.'};

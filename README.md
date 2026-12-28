@@ -1,2 +1,19 @@
-# athlite
-athlite website court around lagos
+# Athlite
+
+Basketball courts in Lagos. For the Love of Sports.
+
+## Adding photos
+Create a folder called `photos` next to `index.html`. Use these exact names, all lowercase, ending in `.jpg` (not `.JPG`, `.jpeg` or `.heic`).
+
+- General: hero.jpg, players.jpg, event.jpg, owners.jpg, partner.jpg
+- Athlete stories: story-1.jpg, story-2.jpg, story-3.jpg
+- Courts: american-cola.jpg, rowe-park.jpg, campos.jpg, unilag.jpg, ymca.jpg, abalti.jpg, 1004-estate.jpg, 1004-a-block.jpg, irep.jpg, sinari-daranijo.jpg, leisure-park.jpg
+
+Aim for landscape photos, about 1600px wide and under 500KB. Only use photos you took or have permission to use.
+
+## Files
+- One .html file per page. `index.html` is the home page.
+- `styles.css`: colours, fonts and layout for every page.
+- `script.js`: court search, filters, nearest first, and the forms.
+- The menu and footer are repeated in each .html file, so change them in all files (find and replace).
+- To add a court: copy a court page, edit it, add a line to the list in `script.js`, and update the counts on `index.html` and the area buttons on `courts.html`.
