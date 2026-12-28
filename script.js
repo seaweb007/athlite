@@ -12,7 +12,7 @@ const courts=[
 ['leisure-park','Leisure Sports Park','Lekki / Ikate','39 Kusenla Road, Ikate',6.4462,3.4910,'+234 814 000 0208'],
 ['abesan','Abesan Mini Stadium','Ipaja','Jakande Low-Cost Housing Estate, Iyana Ipaja'],
 ['ejigbo','Ejigbo Mini Stadium','Ejigbo','Muslim Playing Ground Road, Ejigbo',6.5395,3.3012],
-['oworonshoki','Oworonshoki Basketball Court','Oworonshoki','Oworonshoki Community Park']
+['oworonshoki','Oworonshoki Basketball Court','Oworonshoki','Oworonshoki Community Park',6.551181,3.396549]
 ].map(([id,name,area,address,lat,lng,phone])=>({id,name,area,address,lat,lng,phone,zone:area.split(',').pop().split('/')[0].trim()}));
 const $=id=>document.getElementById(id);
 
