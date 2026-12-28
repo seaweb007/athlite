@@ -10,7 +10,7 @@ const courts=[
 ['irep','Ikoyi Recreational Park (iRep)','Dolphin Estate, Ikoyi','Ijeh Village Road',6.4545,3.4093,'+234 812 878 5867'],
 ['sinari-daranijo','Sinari Daranijo Sports Complex','Victoria Island','Victoria Island'],
 ['leisure-park','Leisure Sports Park','Lekki / Ikate','39 Kusenla Road, Ikate',6.4462,3.4910,'+234 814 000 0208'],
-['abesan','Abesan Mini Stadium','Ipaja','Jakande Low-Cost Housing Estate, Iyana Ipaja'],
+['abesan','Abesan Mini Stadium','Ipaja','Jakande Low-Cost Housing Estate, Iyana Ipaja',6.609135,3.269077],
 ['ejigbo','Ejigbo Mini Stadium','Ejigbo','Muslim Playing Ground Road, Ejigbo',6.5395,3.3012],
 ['oworonshoki','Oworonshoki Basketball Court','Oworonshoki','Oworonshoki Community Park',6.551181,3.396549]
 ].map(([id,name,area,address,lat,lng,phone])=>({id,name,area,address,lat,lng,phone,zone:area.split(',').pop().split('/')[0].trim()}));
