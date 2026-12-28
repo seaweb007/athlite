@@ -86,3 +86,18 @@ btn.onclick=()=>set(!menu.classList.contains('open'));
 addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){set(false);btn.focus()}});
 matchMedia('(min-width:861px)').addEventListener('change',()=>set(false));
 }
+
+// Court photos: tap one to see it full size
+{
+const links=[...document.querySelectorAll('.photos a')];
+if(links.length){
+const box=document.createElement('dialog');box.className='viewer';box.setAttribute('aria-label','Court photos');
+box.innerHTML='<button class="btn light close" type="button">Close</button><img alt=""><div><button class="btn line" type="button">Previous</button><button class="btn line" type="button">Next</button></div>';
+document.body.append(box);
+const img=box.querySelector('img'),[close,prev,next]=box.querySelectorAll('button');let at=0;
+const show=i=>{at=(i+links.length)%links.length;img.src=links[at].href;img.alt=links[at].querySelector('img').alt};
+links.forEach((a,i)=>a.onclick=e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();show(i);box.showModal()});
+close.onclick=()=>box.close();prev.onclick=()=>show(at-1);next.onclick=()=>show(at+1);
+box.onkeydown=e=>{if(e.key==='ArrowLeft')show(at-1);if(e.key==='ArrowRight')show(at+1)};
+}
+}
