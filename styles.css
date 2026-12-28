@@ -106,11 +106,6 @@ main>h1:first-child,main>.split:first-child{margin-top:clamp(28px,5vw,56px)}
 .form input,.form select{height:54px;padding-top:0;padding-bottom:0}
 .form select{appearance:none;padding-right:44px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23667085' stroke-width='2'%3E%3Cpath d='m1 1 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 18px center}
 .form [aria-invalid]{border-color:#d3402f}
-.form fieldset{border:0;display:flex;flex-wrap:wrap;gap:10px}
-.form legend{font-weight:500;margin-bottom:10px}
-.form .tick{display:flex;align-items:center;gap:10px;padding:12px 18px;border:1px solid var(--line);border-radius:99px;cursor:pointer}
-.form .tick input{width:18px;height:18px;flex:none;accent-color:var(--sky)}
-.form .tick:has(:checked){border-color:var(--text)}
 @media(max-width:560px){.form{grid-template-columns:minmax(0,1fr)}}
 .form .btn{justify-self:start}
 .signup{width:100%;max-width:680px}

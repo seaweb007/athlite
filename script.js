@@ -58,7 +58,7 @@ for(const el of form.elements){
 if(!el.name||el.type==='checkbox')continue;
 el.value=el.value.trim();
 if(tidy[el.name]&&el.value)el.value=tidy[el.name](el.value);
-if(el.required&&!el.value)return stop(el,'Fill in this box: '+(el.labels[0]?.firstChild.textContent||'your email')+'.');
+if(el.required&&!el.value)return stop(el,'Fill in this box: '+(el.labels[0]?.firstChild.textContent||el.getAttribute('aria-label'))+'.');
 const ok=el.value&&checks[el.name]?checks[el.name](el.value):true;
 if(ok!==true)return stop(el,ok);
 }
