@@ -37,8 +37,8 @@ list();
 }
 
 // Forms: each response is saved in the Athlite Google Sheet.
-// Paste the web app link from Google Apps Script between the quotes.
-const FORM_URL='';
+// This is the web app link from Google Apps Script.
+const FORM_URL='https://script.google.com/macros/s/AKfycbxN74gir7aYGcxmVxyZ_YSNzZ6wTNWVR6Uvq99DqzpU7qzPuIouFlkclFj04av0WGt3/exec';
 // "+234 0803 123 4567" becomes "+2348031234567"
 const phone=v=>{let n=v.replace(/[^\d+]/g,'');n=n.slice(Math.max(n.lastIndexOf('+'),0)).replace(/^00/,'+');return n.replace(/^\+2340/,'+234')};
 const checks={
