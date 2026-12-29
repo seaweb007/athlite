@@ -16,6 +16,7 @@ Aim for landscape photos, about 1600px wide and under 500KB. Only use photos you
 ## Files
 - One .html file per page. `index.html` is the home page.
 - `styles.css`: colours, fonts and layout for every page.
+- `brand.css`: the brand guide look (colours, fonts, logo), used by the home page. Fonts are in `fonts`, logo files in `brand`.
 - `script.js`: court search, filters, nearest first, and the forms.
 - The menu and footer are repeated in each .html file, so change them in all files (find and replace).
 - Forms save to a Google Sheet. The link that connects them is `FORM_URL` in `script.js`.
