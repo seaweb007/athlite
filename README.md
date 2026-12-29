@@ -20,3 +20,6 @@ Aim for landscape photos, about 1600px wide and under 500KB. Only use photos you
 - The menu and footer are repeated in each .html file, so change them in all files (find and replace).
 - Forms save to a Google Sheet. The link that connects them is `FORM_URL` in `script.js`.
 - To add a court: copy a court page, edit it, add a line to the list in `script.js`, and update the counts on `index.html` and the area buttons on `courts.html`.
+- Each page's title, description, link preview and details for Google are at the top of its .html file. Change them when you copy a page, and add the new page to `sitemap.xml`.
+- `share.jpg` is the picture shown when a link is shared on WhatsApp or X.
+- The events and stories pages have `noindex`, which keeps them out of Google while they hold sample text. When a page gets real content, remove that line and add the page to `sitemap.xml`.
