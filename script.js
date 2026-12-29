@@ -18,7 +18,7 @@ const $=id=>document.getElementById(id);
 
 if($('grid')){
 let me=null,query='',zone=new URLSearchParams(location.search).get('area')||'All';
-const bg=(f,y=120)=>`style="background-image:linear-gradient(transparent 40%,#081220b3),url('photos/${f}.jpg'),radial-gradient(circle at 50% ${y}%,transparent 46%,#ffffff55 46.3%,transparent 46.7%),linear-gradient(170deg,#2275bd,#9cc8ec)"`;
+const bg=(f,y=120)=>`style="background-image:linear-gradient(transparent 40%,#00332db3),url('photos/${f}.jpg'),radial-gradient(circle at 50% ${y}%,transparent 46%,#ffffff55 46.3%,transparent 46.7%),linear-gradient(170deg,#3b7818 35%,#73c000)"`;
 const dist=(a,b)=>6371*Math.PI/180*Math.hypot((b[1]-a[1])*.994,b[0]-a[0]);
 const away=c=>me&&c.lat?', '+dist(me,[c.lat,c.lng]).toFixed(1)+' km away':'';
 const card=c=>`<a class="ph" href="${c.id}.html" ${bg(c.id)}><h3>${c.name}</h3><span>${c.area}${away(c)}</span></a>`;
